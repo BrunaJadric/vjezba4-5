@@ -37,5 +37,10 @@ namespace vjezba4_5
             comboBoxUspjeh.SelectedIndex = -1;
             MessageBox.Show("Podaci spremljeni.");
         }
+
+        private void ButtonZ_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }
