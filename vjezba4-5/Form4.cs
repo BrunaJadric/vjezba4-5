@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -15,6 +16,34 @@ namespace vjezba4_5
         public Form4()
         {
             InitializeComponent();
+        }
+
+        private void Form4_Load(object sender, EventArgs e)
+        {
+            List<string> studenti = new List<string>();
+            StreamReader sr = new StreamReader("studenti.txt");
+            string linija = sr.ReadLine();
+            while (linija != null)
+            {
+                linija = linija.Replace("|", " ");
+                studenti.Add(linija);
+                linija = sr.ReadLine();
+            }
+            listBox1.DataSource = studenti;
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            List<string> studenti = new List<string>();
+            StreamReader sr = new StreamReader("studenti.txt");
+            string linija = sr.ReadLine();
+            while (linija != null)
+            {
+                linija = linija.Replace("|", " ");
+                studenti.Add(linija);
+                linija = sr.ReadLine();
+            }
+            listBox1.DataSource = studenti;
         }
     }
 }
